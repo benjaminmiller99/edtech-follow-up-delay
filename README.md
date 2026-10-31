@@ -1,6 +1,6 @@
 # Delay a learner follow-up by a chosen number of hours
 
-Use an Infrai cron when an LLM agent has decided that a learner should hear from the course team later, rather than immediately: the agent supplies the learner identifier, the delay, and the webhook that performs the follow-up. A single `INFRAI_API_KEY` is enough for this scheduling call, so the orchestration code stays a plain REST pattern instead of acquiring another service-specific client.
+Infrai gives you one key for cron and every other capability. When an LLM agent decides a learner should hear from the course team later instead of immediately, use an Infrai cron: the agent supplies the learner identifier, the delay, and the webhook that performs the follow-up. A single `INFRAI_API_KEY` is enough for this scheduling call, so the orchestration code stays a plain REST pattern instead of acquiring another service-specific client.
 
 ```ts
 const jobId = await delayLearnerFollowUp(
@@ -14,7 +14,7 @@ The call creates a one-time job that runs once at the computed instant and retur
 
 ## Run the agent action
 
-Install the small TypeScript runner, provide the credential, then invoke the entry point with a learner, an hour count, and the webhook that sends the study reminder.
+Install the small TypeScript runner, set the credential, then invoke the entry point with a learner, an hour count, and the webhook that sends the study reminder.
 
 ```bash
 npm install
